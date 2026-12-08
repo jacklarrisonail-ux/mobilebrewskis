@@ -4,8 +4,472 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mobile Brewskis</title>
-<meta name="description" content="Mobile Brewskis provides bartenders, setup, and service for private events and celebrations.">
+<meta name="description" content="Mobile Brewskis provides bartenders, setup, and service for private events and celebrations."><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Brewskis | Private Event Bar Service</title>
+<meta name="description" content="Mobile Brewskis is a private event bar service offering full bar, beer and wine, and staffing for weddings, celebrations, and corporate gatherings.">
 <style>
+  :root {
+    --ivory: #faf6ef;
+    --parchment: #f3ebdd;
+    --navy: #0e2238;
+    --navy-soft: #1d3a57;
+    --orange: #e0692c;
+    --orange-deep: #b04f1c;
+    --ink: #13202e;
+    --muted: #5b6b7a;
+    --hair: rgba(14, 34, 56, .16);
+    --serif: Georgia, "Times New Roman", "Hoefler Text", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--ivory);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--orange-deep); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; margin: 0; color: var(--navy); }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -.5px; }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin-bottom: 14px; }
+  h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .eyebrow {
+    font-size: .78rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--orange-deep); margin: 0 0 14px; display: block;
+  }
+  .lead { font-size: 1.1rem; color: var(--muted); max-width: 620px; margin: 14px 0 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 110px 0; }
+  .rule { height: 1px; background: var(--hair); margin: 0; border: 0; }
+
+  /* Top bar */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 246, 239, .94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hair);
+  }
+  header.top .wrap {
+    display: flex; align-items: center; justify-content: space-between; height: 72px;
+  }
+  .logo { font-family: var(--serif); font-size: 1.35rem; color: var(--navy); text-decoration: none; letter-spacing: .5px; }
+  .logo em { color: var(--orange); font-style: normal; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 30px; }
+  nav a { color: var(--navy); text-decoration: none; font-size: .9rem; letter-spacing: .3px; }
+  nav a:hover { color: var(--orange); }
+  .nav-cta {
+    border: 1px solid var(--navy); padding: 9px 18px; border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--navy); color: #fff !important; }
+
+  /* Hero */
+  .hero {
+    background:
+      linear-gradient(90deg, rgba(14,34,56,.92) 0%, rgba(14,34,56,.7) 50%, rgba(14,34,56,.35) 100%),
+      linear-gradient(160deg, #1d3a57 0%, #0e2238 60%, #3b2a20 100%);
+    color: #fff;
+    padding: 150px 0 130px;
+  }
+  .hero h1 { color: #fff; max-width: 780px; }
+  .hero h1 em { color: #f2c9a6; font-style: italic; }
+  .hero .lead { color: #d7e1ec; font-size: 1.15rem; }
+  .hero .eyebrow { color: #f2c9a6; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+  .btn {
+    display: inline-block; padding: 15px 30px; font-size: .92rem; letter-spacing: .6px;
+    text-decoration: none; border-radius: 2px; font-weight: 600;
+  }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-primary:hover { background: var(--orange-deep); }
+  .btn-line { border: 1px solid rgba(255,255,255,.7); color: #fff; }
+  .btn-line:hover { background: rgba(255,255,255,.12); }
+
+  /* Intro strip */
+  .intro { background: var(--parchment); padding: 56px 0; }
+  .intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: center; }
+  .intro-grid strong {
+    display: block; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; color: var(--navy); margin-bottom: 6px;
+  }
+  .intro-grid span { color: var(--muted); font-size: .95rem; }
+
+  /* Services */
+  .services-head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 60px; }
+  .service-list { border-top: 1px solid var(--hair); }
+  .service {
+    display: grid; grid-template-columns: 90px 1fr 1.2fr; gap: 30px; align-items: start;
+    padding: 40px 0; border-bottom: 1px solid var(--hair);
+  }
+  .service .num { font-family: var(--serif); font-size: 1.1rem; color: var(--orange-deep); padding-top: 6px; }
+  .service p { color: var(--muted); margin: 0; }
+  .service .tags { margin-top: 10px; font-size: .82rem; letter-spacing: .6px; color: var(--navy-soft); text-transform: uppercase; }
+
+  /* Process */
+  .process { background: var(--navy); color: #fff; }
+  .process h2, .process h3 { color: #fff; }
+  .process .eyebrow { color: #f2c9a6; }
+  .process .lead { color: #c8d4e0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 64px; border-top: 1px solid rgba(255,255,255,.18); }
+  .step { padding: 36px 28px 0 0; }
+  .step .n { font-family: var(--serif); font-size: 2.2rem; color: #f2c9a6; line-height: 1; }
+  .step h3 { margin: 18px 0 10px; font-size: 1.25rem; }
+  .step p { color: #c8d4e0; margin: 0; font-size: .97rem; }
+
+  /* Investment */
+  .invest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 56px; }
+  .invest-item { border-top: 1px solid var(--hair); padding-top: 24px; }
+  .invest-item p { color: var(--muted); margin: 8px 0 0; }
+
+  /* Gallery */
+  .gallery-band { background: var(--parchment); }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 56px; }
+  .plate {
+    background: var(--ivory); border: 1px solid var(--hair); padding: 40px 28px 30px;
+    text-align: center;
+  }
+  .plate svg { width: 110px; height: 150px; }
+  .plate h3 { font-size: 1.2rem; margin: 22px 0 6px; }
+  .plate p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; }
+  .faq details { border-bottom: 1px solid var(--hair); padding: 22px 0; }
+  .faq details:first-child { border-top: 1px solid var(--hair); }
+  .faq summary {
+    cursor: pointer; font-family: var(--serif); font-size: 1.18rem; color: var(--navy);
+    list-style: none; display: flex; justify-content: space-between; gap: 20px;
+  }
+  .faq summary::after { content: "+"; font-family: var(--sans); color: var(--orange-deep); font-size: 1.4rem; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { color: var(--muted); margin: 14px 0 0; }
+
+  /* Inquiry */
+  .inquiry { background: var(--parchment); }
+  .inquiry-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 70px; align-items: start; }
+  .inquiry aside p { color: var(--muted); }
+  .contact-lines { margin-top: 30px; }
+  .contact-lines div { padding: 14px 0; border-top: 1px solid var(--hair); }
+  .contact-lines span { display: block; font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-deep); }
+  form { display: grid; gap: 18px; }
+  form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { display: grid; gap: 7px; font-size: .85rem; color: var(--navy); letter-spacing: .3px; }
+  input, select, textarea {
+    font: inherit; font-size: .98rem; padding: 13px 14px; border: 1px solid var(--hair);
+    background: #fff; color: var(--ink); border-radius: 2px;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--orange); outline-offset: 1px; border-color: transparent; }
+  textarea { min-height: 120px; resize: vertical; }
+  .submit {
+    justify-self: start; padding: 15px 34px; border: 0; border-radius: 2px;
+    background: var(--navy); color: #fff; font: inherit; font-size: .92rem; letter-spacing: .6px; cursor: pointer;
+  }
+  .submit:hover { background: var(--orange); }
+
+  footer { background: var(--navy); color: #b9c7d6; padding: 70px 0 40px; font-size: .92rem; }
+  footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  footer .logo { color: #fff; font-size: 1.5rem; }
+  footer .logo em { color: #f2c9a6; }
+  footer p { margin: 0 0 8px; }
+  footer .legal { border-top: 1px solid rgba(255,255,255,.14); margin-top: 50px; padding-top: 22px; font-size: .82rem; color: #8ea0b4; }
+
+  @media (max-width: 900px) {
+    nav ul { gap: 16px; }
+    nav ul li:not(:last-child) { display: none; }
+    .services-head, .invest-grid, .inquiry-grid, .faq-grid { grid-template-columns: 1fr; gap: 30px; }
+    .intro-grid, .steps, .gallery { grid-template-columns: 1fr; }
+    .step { padding-right: 0; border-bottom: 1px solid rgba(255,255,255,.14); padding-bottom: 28px; }
+    .service { grid-template-columns: 1fr; gap: 10px; }
+    footer .cols { grid-template-columns: 1fr; }
+    section { padding: 80px 0; }
+  }
+  @media (max-width: 600px) {
+    form .row { grid-template-columns: 1fr; }
+    .hero { padding: 110px 0 90px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Mobile <em>Brewskis</em></a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#investment">Investment</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a class="nav-cta" href="#inquire">Inquire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Private Event Bar Service</span>
+    <h1>Considered drinks, <em>effortlessly served.</em></h1>
+    <p class="lead">Mobile Brewskis designs and runs the bar for weddings, milestone birthdays, and private gatherings. We handle the drinks, the staff, and the details, so you can be a guest at your own event.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#inquire">Request your date</a>
+      <a class="btn btn-line" href="#services">Explore services</a>
+    </div>
+  </div>
+</div>
+
+<div class="intro">
+  <div class="wrap intro-grid">
+    <div><strong>Full bar, beer &amp; wine</strong><span>Served on request, tailored to your guests</span></div>
+    <div><strong>Trained, polished staff</strong><span>Bartenders sized to your guest count</span></div>
+    <div><strong>One point of contact</strong><span>From first inquiry to last call</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="services-head">
+      <div>
+        <span class="eyebrow">Services</span>
+        <h2>Three ways to host, one standard of care.</h2>
+      </div>
+      <p class="lead">Each event is different. We shape the bar around your guests, your venue, and the feel you want to create.</p>
+    </div>
+
+    <div class="service-list">
+      <article class="service">
+        <div class="num">I.</div>
+        <div>
+          <h3>Full Bar Service</h3>
+          <div class="tags">Drinks on request</div>
+        </div>
+        <p>Choose your spirits, beer, wine, and signature cocktails. We bring them, pour them, and keep the line moving, with a custom menu for your event.</p>
+      </article>
+      <article class="service">
+        <div class="num">II.</div>
+        <div>
+          <h3>Beer &amp; Wine Bar</h3>
+          <div class="tags">Relaxed gatherings</div>
+        </div>
+        <p>A focused selection for garden parties, rehearsal dinners, and casual celebrations, served with the same attention as a full bar.</p>
+      </article>
+      <article class="service">
+        <div class="num">III.</div>
+        <div>
+          <h3>Event Staffing</h3>
+          <div class="tags">Bartenders only</div>
+        </div>
+        <p>Bring your own beverages and let us handle the service. We staff the bar to your guest count and plan for peak hours.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <span class="eyebrow">Our Process</span>
+    <h2>A clear path from inquiry to celebration.</h2>
+    <p class="lead">We keep planning simple. Here's what to expect from your first message to the day of your event.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Inquire</h3>
+        <p>Share your date, venue, and guest count. We confirm availability and send pricing and a short service guide.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Consult &amp; reserve</h3>
+        <p>Talk through your vision, review the proposal, and sign the agreement. Your date is held once the deposit is received.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Plan &amp; confirm</h3>
+        <p>Complete your event questionnaire and drink menu. We check in before the event and confirm every detail.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="investment">
+  <div class="wrap">
+    <span class="eyebrow">Investment</span>
+    <h2>Transparent pricing, quoted to your event.</h2>
+    <p class="lead">Every proposal is built for your date, guest count, drinks, and service length. Nothing is hidden, and every line is explained before you sign.</p>
+    <div class="invest-grid">
+      <div class="invest-item">
+        <h3>Booking deposit</h3>
+        <p>Holds your date and applies to your total. Flexible payment schedules are available.</p>
+      </div>
+      <div class="invest-item">
+        <h3>Beverages</h3>
+        <p>Alcohol is priced separately, based on your selections and the number of guests.</p>
+      </div>
+      <div class="invest-item">
+        <h3>Travel</h3>
+        <p>Venues outside our home service area carry a travel fee, quoted in advance.</p>
+      </div>
+      <div class="invest-item">
+        <h3>Enhancements</h3>
+        <p>Signage, glassware, custom menu printing, and additional staff are available as needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-band">
+  <div class="wrap">
+    <span class="eyebrow">Signature Pours</span>
+    <h2>Made for the moments you'll remember.</h2>
+    <p class="lead">From the first toast to the last dance, we tailor each drink list to the story of your celebration.</p>
+    <div class="gallery">
+      <div class="plate">
+        <svg viewBox="0 0 110 150" aria-hidden="true">
+          <path d="M18 14 H92 L55 78 Z" fill="none" stroke="#0e2238" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M28 30 H82 L55 72 Z" fill="#e0692c"/>
+          <line x1="55" y1="78" x2="55" y2="124" stroke="#0e2238" stroke-width="3"/>
+          <ellipse cx="55" cy="128" rx="24" ry="4" fill="#0e2238"/>
+          <circle cx="82" cy="20" r="9" fill="#f2c9a6" stroke="#0e2238" stroke-width="2"/>
+        </svg>
+        <h3>Signature cocktails</h3>
+        <p>Crafted to match your palette, season, and theme.</p>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 110 150" aria-hidden="true">
+          <rect x="24" y="42" width="50" height="86" rx="4" fill="none" stroke="#0e2238" stroke-width="3"/>
+          <rect x="28" y="62" width="42" height="62" fill="#e0692c"/>
+          <path d="M74 60 h10 a12 12 0 0 1 0 24 h-10" fill="none" stroke="#0e2238" stroke-width="3"/>
+          <path d="M24 42 Q32 28 42 38 Q50 26 60 38 Q68 28 74 42 Z" fill="#faf6ef" stroke="#0e2238" stroke-width="2"/>
+        </svg>
+        <h3>Local beer on tap</h3>
+        <p>Thoughtfully chosen brews, served cold.</p>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 110 150" aria-hidden="true">
+          <path d="M32 18 H78 Q78 66 55 76 Q32 66 32 18 Z" fill="none" stroke="#0e2238" stroke-width="3"/>
+          <path d="M37 34 H73 Q73 60 55 68 Q37 60 37 34 Z" fill="#e0692c"/>
+          <line x1="55" y1="76" x2="55" y2="120" stroke="#0e2238" stroke-width="3"/>
+          <ellipse cx="55" cy="124" rx="22" ry="4" fill="#0e2238"/>
+        </svg>
+        <h3>Wine for every toast</h3>
+        <p>Selections that pair with your menu and your crowd.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow">Questions</span>
+      <h2>Answers before you ask.</h2>
+      <p class="lead">Still have a question? Send us an inquiry and we'll reply personally.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do you provide the alcohol?</summary>
+        <p>Yes. Beverages are provided on request. You choose what you'd like served, and we take care of the rest. Pricing is confirmed in writing before your event.</p>
+      </details>
+      <details>
+        <summary>How far do you travel?</summary>
+        <p>We serve the local area around our home base. Events beyond it are welcome, with a travel fee quoted in advance.</p>
+      </details>
+      <details>
+        <summary>Can you design a custom menu?</summary>
+        <p>Absolutely. We'll help you select beers, wines, cocktails, and non-alcoholic options, then design a printed menu that suits your event.</p>
+      </details>
+      <details>
+        <summary>What is your cancellation policy?</summary>
+        <p>Cancellation and refund terms are set out in your agreement, so you know exactly what applies before you book.</p>
+      </details>
+      <details>
+        <summary>When do your team members arrive?</summary>
+        <p>We typically arrive about two hours before service to set up calmly and completely.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="inquire" class="inquiry">
+  <div class="wrap inquiry-grid">
+    <aside>
+      <span class="eyebrow">Inquire</span>
+      <h2>Let's plan your event.</h2>
+      <p class="lead">Share a few details and we'll confirm availability and send pricing. A consultation call is available once you're ready.</p>
+      <div class="contact-lines">
+        <div><span>Email</span>[your email]</div>
+        <div><span>Phone</span>[your phone]</div>
+        <div><span>Service area</span>[your service area]</div>
+      </div>
+    </aside>
+    <form id="inquiryForm" name="booking" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="booking">
+      <div class="row">
+        <label>Name <input type="text" name="name" required></label>
+        <label>Email <input type="email" name="email" required></label>
+      </div>
+      <div class="row">
+        <label>Phone <input type="tel" name="phone"></label>
+        <label>Event date <input type="date" name="date" required></label>
+      </div>
+      <div class="row">
+        <label>Start time <input type="time" name="start"></label>
+        <label>End time <input type="time" name="end"></label>
+      </div>
+      <div class="row">
+        <label>Guest count <input type="number" name="guests" min="1"></label>
+        <label>Service
+          <select name="service">
+            <option>Full bar service</option>
+            <option>Beer &amp; wine bar</option>
+            <option>Event staffing only</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+      </div>
+      <label>Venue name and address <input type="text" name="venue"></label>
+      <label>Drink preferences or theme <textarea name="notes"></textarea></label>
+      <button class="submit" type="submit">Send inquiry</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo">Mobile <em>Brewskis</em></div>
+        <p style="margin-top:14px;max-width:340px;">Private event bar service for celebrations that deserve a thoughtful touch.</p>
+      </div>
+      <div>
+        <p><strong style="color:#fff">Explore</strong></p>
+        <p><a href="#services" style="color:#dbe6f2">Services</a></p>
+        <p><a href="#process" style="color:#dbe6f2">Process</a></p>
+        <p><a href="#faq" style="color:#dbe6f2">Questions</a></p>
+      </div>
+      <div>
+        <p><strong style="color:#fff">Contact</strong></p>
+        <p>[your email]</p>
+        <p>[your phone]</p>
+      </div>
+    </div>
+    <div class="legal">&copy; 2026 Mobile Brewskis. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html><style>
   :root {
     --bg: #fbf7f0;
     --ink: #2b2118;
